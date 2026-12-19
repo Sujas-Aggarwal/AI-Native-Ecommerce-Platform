@@ -1,0 +1,14 @@
+.env
+*.jpg
+*.png
+*.jpeg
+__pycache__
+*.pyc
+venv/*
+*/venv
+*.sqlite3
+*.sqlite
+.env
+*.env
+oauth/*
+secret.json

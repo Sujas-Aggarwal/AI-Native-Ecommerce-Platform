@@ -1,0 +1,12 @@
+*.jpg
+__pycache__
+*.pyc
+venv/*
+*/venv
+*.sqlite3
+*.sqlite
+.env
+*.env
+secret.json
+data/*
+docs/lenskart-agentic-shopping.md

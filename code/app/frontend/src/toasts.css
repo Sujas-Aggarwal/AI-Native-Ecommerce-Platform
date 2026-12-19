@@ -1,0 +1,68 @@
+.shop-toast-announcement {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+.shop-toast-stack {
+  position: fixed;
+  z-index: 16;
+  left: max(22px, env(safe-area-inset-left));
+  bottom: max(19px, env(safe-area-inset-bottom));
+  width: min(324px, calc(100vw - 44px));
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  list-style: none;
+  transition: bottom 350ms cubic-bezier(.2, .82, .22, 1);
+}
+.shop-toast {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 9px;
+  padding: 11px 8px 11px 10px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 7px 23px #13174129, 0 1px 3px #13174112;
+  pointer-events: auto;
+  animation: shop-toast-enter 240ms cubic-bezier(.2, .82, .22, 1) both;
+}
+.shop-toast-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--blue-surface);
+  color: var(--navy);
+}
+.shop-toast-content strong { display: block; font-size: .89rem; line-height: 1.25; font-weight: 700; }
+.shop-toast-content p { margin: 3px 0 0; color: var(--muted); font-size: .81rem; line-height: 1.26; overflow-wrap: anywhere; }
+.shop-toast-link { display: inline-block; margin-top: 5px; color: var(--link); font-size: .78rem; font-weight: 700; text-decoration: none; }
+.shop-toast-link:hover { text-decoration: underline; }
+.shop-toast .shop-toast-close { width: 27px; height: 27px; margin-top: -3px; }
+@keyframes shop-toast-enter {
+  from { opacity: 0; transform: translateY(7px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 920px) {
+  body:has(.assistant-surface[data-open="true"]) .shop-toast-stack {
+    bottom: min(calc(var(--shopping-dock-height, 215px) + max(22px, env(safe-area-inset-bottom)) + 12px), calc(100dvh - 105px));
+  }
+}
+@media (max-width: 520px) {
+  .shop-toast-stack { width: min(310px, calc(100vw - 24px)); left: max(12px, env(safe-area-inset-left)); bottom: calc(max(16px, env(safe-area-inset-bottom)) + 59px); }
+  body:has(.assistant-surface[data-open="false"]):has(.compare-bar) .shop-toast-stack { bottom: 147px; }
+}
+@media (max-width: 680px) {
+  body:has(.assistant-surface[data-open="true"]) .shop-toast-stack {
+    bottom: min(calc(var(--shopping-dock-height, 215px) + max(9px, env(safe-area-inset-bottom)) + 12px), calc(100dvh - 105px));
+  }
+}

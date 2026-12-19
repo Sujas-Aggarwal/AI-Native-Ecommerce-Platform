@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lenskart catalog photos</title>
+<style>
+  :root { color-scheme: light dark; font-family: Inter, system-ui, sans-serif; }
+  body { margin: 0; }
+  main { padding: 8px; }
+  ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 155px), 1fr)); gap: 12px; list-style: none; margin: 0; padding: 0; }
+  li { border: 1px solid color-mix(in srgb, CanvasText 18%, transparent); border-radius: 12px; overflow: hidden; }
+  figure { margin: 0; }
+  img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: contain; background: #fff; }
+  figcaption { padding: 10px 12px; font-size: .875rem; line-height: 1.5; }
+  figcaption strong, figcaption span { display: block; }
+  .unavailable { box-sizing: border-box; aspect-ratio: 3 / 2; display: grid; place-items: center; padding: 8px; text-align: center; }
+  .try-on img, .try-on .unavailable { aspect-ratio: 4 / 5; }
+  p { margin: 0; }
+</style>
+<main id="catalog" aria-label="Lenskart catalog photos" aria-live="polite"></main>
+<script type="module">
+  const catalog = document.querySelector("#catalog");
+  const credits = new Intl.NumberFormat("en-IN");
+
+  function notify(method, params) {
+    window.parent.postMessage({ jsonrpc: "2.0", method, params }, "*");
+  }
+
+  function render(result) {
+    const data = result?.structuredContent;
+    const isTryOn = typeof data?.portrait_ready === "boolean";
+    const frames = Array.isArray(data?.items) ? data.items.slice(0, 6) : data?.sku ? [data] : [];
+    const photos = (isTryOn ? result?._meta?.tryOnPhotos : result?._meta?.catalogPhotos) ?? {};
+    catalog.setAttribute("aria-label", isTryOn ? "Lenskart virtual try-on" : "Lenskart catalog photos");
+    if (isTryOn && !data.portrait_ready) {
+      const message = document.createElement("p");
+      message.textContent = data.needs_photo_preparation
+        ? "Your connected Lenskart account has a saved photo. Prepare it for virtual try-on in your account."
+        : "Add a photo to your connected Lenskart account to see your try-on here.";
+      catalog.replaceChildren(message);
+      return;
+    }
+    if (!frames.length) {
+      const message = document.createElement("p");
+      message.textContent = result?.isError ? "Photos could not be loaded." : "No matching frames.";
+      catalog.replaceChildren(message);
+      return;
+    }
+
+    const gallery = document.createElement("ul");
+    if (isTryOn) gallery.className = "try-on";
+    for (const frame of frames) {
+      const card = document.createElement("li");
+      const figure = document.createElement("figure");
+      const label = [frame.frame_color, frame.frame_shape].filter(Boolean).join(" ") || "Glasses";
+      const unavailable = document.createElement("div");
+      unavailable.className = "unavailable";
+      unavailable.textContent = isTryOn ? frame.reason || "Try-on preview unavailable" : "Catalog photo unavailable";
+      const jpeg = photos[String(frame.sku)];
+      if (typeof jpeg === "string" && jpeg.length) {
+        const image = document.createElement("img");
+        image.alt = isTryOn ? "Your virtual try-on with " + label + " frames" : label + " frame";
+        image.addEventListener("error", () => image.replaceWith(unavailable), { once: true });
+        image.src = "data:image/jpeg;base64," + jpeg;
+        figure.append(image);
+      } else {
+        figure.append(unavailable);
+      }
+
+      const caption = document.createElement("figcaption");
+      const name = document.createElement("strong");
+      name.textContent = label;
+      const detail = document.createElement("span");
+      const price = Number.isFinite(frame.price_credits) ? credits.format(frame.price_credits) + " credits" : "";
+      detail.textContent = ["SKU " + frame.sku, price].filter(Boolean).join(" · ");
+      caption.append(name, detail);
+      figure.append(caption);
+      card.append(figure);
+      gallery.append(card);
+    }
+    catalog.replaceChildren(gallery);
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.source !== window.parent || event.data?.jsonrpc !== "2.0") return;
+    const message = event.data;
+    if (message.id === 1 && message.result) {
+      notify("ui/notifications/initialized", {});
+      new ResizeObserver(() => {
+        notify("ui/notifications/size-changed", { height: Math.ceil(catalog.getBoundingClientRect().height) });
+      }).observe(catalog);
+    } else if (message.method === "ui/notifications/tool-result") {
+      render(message.params);
+    }
+  });
+
+  window.parent.postMessage({
+    jsonrpc: "2.0",
+    id: 1,
+    method: "ui/initialize",
+    params: {
+      protocolVersion: "2026-01-26",
+      appInfo: { name: "Lenskart catalog photos", version: "1.0.0" },
+      appCapabilities: {},
+    },
+  }, "*");
+</script>
+</html>

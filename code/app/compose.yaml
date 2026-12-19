@@ -1,0 +1,75 @@
+services:
+  db:
+    image: pgvector/pgvector:pg17
+    environment:
+      POSTGRES_DB: glasses
+      POSTGRES_USER: glasses
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-glasses_local}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      PGHOST: db
+      PGDATABASE: glasses
+      PGUSER: glasses
+      PGPASSWORD: ${POSTGRES_PASSWORD:-glasses_local}
+      OWNER_EMAIL: ${OWNER_EMAIL:-owner@example.test}
+      OWNER_NAME: ${OWNER_NAME:-Store Owner}
+    volumes:
+      - type: bind
+        source: ../db/catalog.sqlite3
+        target: /catalog/catalog.sqlite3
+        read_only: true
+        bind:
+          create_host_path: false
+
+
+  storefront:
+    build:
+      context: .
+      dockerfile: Dockerfile.storefront
+    depends_on:
+      db:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    env_file:
+      - path: ../.env
+        required: false
+    environment:
+      PGHOST: db
+      PGDATABASE: glasses
+      PGUSER: glasses
+      PGPASSWORD: ${POSTGRES_PASSWORD:-glasses_local}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-5.4-mini}
+      APP_ORIGIN: ${APP_ORIGIN:-http://localhost:8000}
+    ports:
+      - "127.0.0.1:${STOREFRONT_PORT:-8000}:8000"
+    secrets:
+      - google_oauth
+    volumes:
+      - type: bind
+        source: ../../data/glasses_clean/images
+        target: /catalog-images
+        read_only: true
+        bind:
+          create_host_path: false
+
+secrets:
+  google_oauth:
+    file: ../oauth/secret.json
+
+volumes:
+  postgres_data:

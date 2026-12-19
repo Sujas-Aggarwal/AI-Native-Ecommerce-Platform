@@ -1,0 +1,687 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="lenskart-architecture" name="Lenskart system architecture">
+    <mxGraphModel dx="2635" dy="1909" grid="0" gridSize="10" guides="0" tooltips="1" connect="1" arrows="1" fold="0" page="0" pageScale="1" pageWidth="3558" pageHeight="3526" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:60px;color:#171D1A;font-weight:bold;&quot;&gt;Lenskart  /  Agentic shopping architecture&lt;/span&gt;" vertex="1">
+          <mxGeometry height="69" width="2440" x="64" y="36" as="geometry" />
+        </mxCell>
+        <mxCell id="deck" parent="1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:24px;color:#505E57;&quot;&gt;From catalog discovery to private virtual try-on and shopper-confirmed checkout&lt;/span&gt;" vertex="1">
+          <mxGeometry height="33" width="2370" x="66" y="108" as="geometry" />
+        </mxCell>
+        <mxCell id="system" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="548" width="3482" x="38" y="180" as="geometry" />
+        </mxCell>
+        <mxCell id="system-rule" parent="system" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="system-heading" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;System overview&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="system-sub" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;Four entry points share the same shopping rules. The sections below trace model decisions, ranking, image generation and order commit.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <mxCell id="col0" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;SHOPPER SURFACES&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="510" x="26" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="col1" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;REQUEST ADAPTERS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="510" x="610" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="col2" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;FASTAPI STOREFRONT&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="510" x="1194" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="col3" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;SHOPPING DOMAINS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="510" x="1778" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="col4" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;POSTGRESQL 17 + PGVECTOR&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="510" x="2362" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="col5" parent="system" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;PROVIDERS &amp;amp; ASSETS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="510" x="2946" y="87" as="geometry" />
+        </mxCell>
+        <mxCell id="store-surface" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;React storefront&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Catalog, product, compare, For you, try-on, bag, checkout and account.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="26" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="store-adapter" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Storefront REST&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;React Router loaders call /api. FastAPI also serves the Vite build and product photos.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="610" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="store-domain" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Catalog &amp;amp; ranking&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Search, similar, personal picks and comparison by exact SKU.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="1778" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="store-state" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Catalog and intent signals&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;SKUs/PKUs, images, tags, clusters, neighbors, embeddings, product views and orders.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2362" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="web-surface" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Browser assistant&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;A compatible browser agent calls tools registered by the open storefront tab.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="26" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="web-adapter" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;WebMCP&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;GET /api/tools → useWebMCP → POST /api/tools/{name}. Calls use the browser session.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="610" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="web-domain" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Virtual try-on&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Prepare one portrait, build frame overlays and assemble private previews.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="1778" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="web-state" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Private portrait store&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Normalized upload, studio portrait, landmark geometry, revision. Scoped by user ID.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2362" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-surface" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Ask Lenskart&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Full-screen or compact chat, with optional voice. Conversation stays in this tab.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="26" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-adapter" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Assistant routes&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;/api/assistant/chat streams NDJSON. Transcribe and speak endpoints handle audio.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="610" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-domain" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Commerce &amp;amp; fulfillment&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Stock, bag, wallet, saved details, quotes, order commit and delivery estimate.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="1778" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="ask-state" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Commerce and ledgers&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Bag, addresses, prescriptions, drafts, reviews, orders, stock and credit transactions.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2362" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp-surface" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;External MCP host&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Anonymous browsing or account-connected shopping. MCP Apps hosts can render galleries.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="26" y="422" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp-adapter" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Remote MCP&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Streamable HTTP /mcp, stateless JSON. Bearer for account tools.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="610" y="422" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp-domain" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Identity &amp;amp; access&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Google OAuth, browser session, MCP authorization and owner-only inventory.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="1778" y="422" as="geometry" />
+        </mxCell>
+        <mxCell id="mcp-state" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Identity and credentials&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Google identities, users, hashed credentials, OAuth clients and codes.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2362" y="422" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#FFFFFF;font-weight:bold;&quot;&gt;Shared tool registry + routers&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#F4F6F5;&quot;&gt;One schema and implementation per shopping action. Pydantic validates inputs, resolves the correct credential and dispatches domain code through a pooled DB connection. Dedicated routes handle identity, photos, review confirmation and final payment.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#D4DFD9;font-weight:bold;&quot;&gt;main.py · shop.py · db.py&lt;/span&gt;&lt;/div&gt;" tooltip="main.py · shop.py · db.py" id="hub">
+          <mxCell parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#171D1A;fillColor=#171D1A;shadow=0;" vertex="1">
+            <mxGeometry height="388" width="510" x="1194" y="122" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="provider-openai-rule" parent="system" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="2946" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-openai" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;OpenAI APIs&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Shopping scope and reasoning, speech, text embeddings and a portrait edit.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2946" y="122" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-google-rule" parent="system" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="2946" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-google" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Google Identity&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Google OAuth sign-in backs the storefront and remote MCP consent flow.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2946" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-images-rule" parent="system" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="2946" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-images" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Read-only catalog images&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;Mounted product photos serve product pages, MCP galleries and frame extraction.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2946" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-local-rule" parent="system" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="2946" y="422" as="geometry" />
+        </mxCell>
+        <mxCell id="provider-local" parent="system" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" value="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:23px;color:#171D1A;font-weight:bold;&quot;&gt;Local image processing&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:4px;line-height:1.21;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#2C3430;&quot;&gt;MediaPipe models from build, OpenCV and Pillow for private image work.&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="88" width="510" x="2946" y="422" as="geometry" />
+        </mxCell>
+        <mxCell id="e-store-surface-store-adapter" edge="1" parent="1" source="store-surface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="store-adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-store-adapter-hub" edge="1" parent="1" source="store-adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.1134020618556701;entryDx=0;entryDy=0;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-hub-store-domain" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.1134020618556701;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="store-domain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-store-domain-store-state" edge="1" parent="1" source="store-domain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="store-state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-surface-web-adapter" edge="1" parent="1" source="web-surface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="web-adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-adapter-hub" edge="1" parent="1" source="web-adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.3711340206185567;entryDx=0;entryDy=0;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-hub-web-domain" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.3711340206185567;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="web-domain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-web-domain-web-state" edge="1" parent="1" source="web-domain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="web-state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ask-surface-ask-adapter" edge="1" parent="1" source="ask-surface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ask-adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ask-adapter-hub" edge="1" parent="1" source="ask-adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.6288659793814433;entryDx=0;entryDy=0;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-hub-ask-domain" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.6288659793814433;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ask-domain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-ask-domain-ask-state" edge="1" parent="1" source="ask-domain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ask-state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mcp-surface-mcp-adapter" edge="1" parent="1" source="mcp-surface" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mcp-adapter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mcp-adapter-hub" edge="1" parent="1" source="mcp-adapter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.8865979381443299;entryDx=0;entryDy=0;" target="hub">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-hub-mcp-domain" edge="1" parent="1" source="hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.8865979381443299;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mcp-domain">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mcp-domain-mcp-state" edge="1" parent="1" source="mcp-domain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mcp-state">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="entry" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="282" width="3482" x="38" y="748" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-rule" parent="entry" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-heading" parent="entry" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;Identity, WebMCP and MCP Apps&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="entry-sub" parent="entry" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;Browser sessions stay in the storefront origin. Remote MCP obtains its own credential and can render a private gallery inside the host.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Sign in through Google&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;OAuth state and PKCE, then verify the Google ID token. Map verified Google subject to the shop user. New shoppers receive demo app credits.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;auth.py&lt;/span&gt;&lt;/div&gt;" tooltip="auth.py" id="sign-in">
+          <mxCell parent="entry" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="176" width="510" x="26" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Browser account session&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Seven-day HttpOnly, SameSite=Lax cookie, Secure on HTTPS. Same-origin checks protect browser writes. Private APIs use no-store.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;auth.py · main.py&lt;/span&gt;&lt;/div&gt;" tooltip="auth.py · main.py" id="cookie">
+          <mxCell parent="entry" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="176" width="510" x="610" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Register and run tab tools&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Manifest filters account tools. A supported browser registers each tool via useWebMCP. Results update routes and state with abort and stale-navigation guards.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;main.jsx · AgentShopping.jsx&lt;/span&gt;&lt;/div&gt;" tooltip="main.jsx · AgentShopping.jsx" id="web-register">
+          <mxCell parent="entry" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="176" width="510" x="1194" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Challenge and discover&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Public tools run anonymously. Account call without a credential returns 401 with OAuth metadata. Client can discover and register as a public client.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;main.py · mcp_auth.py&lt;/span&gt;&lt;/div&gt;" tooltip="main.py · mcp_auth.py" id="mcp-discover">
+          <mxCell parent="entry" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="176" width="510" x="1778" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Consent and exchange&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Google sign-in and shopping consent. Redeem a bound, single-use PKCE code for a 24h token. Manual 24h bearer and revoke-all are also available.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;auth.py · mcp_auth.py&lt;/span&gt;&lt;/div&gt;" tooltip="auth.py · mcp_auth.py" id="mcp-token">
+          <mxCell parent="entry" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="176" width="510" x="2362" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Call tools and render gallery&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;MCP Apps HTML reads structured results and UI metadata. Catalog gallery shows up to six photos, or exact SKUs via show_catalog_photos. Product links support other hosts.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;main.py · catalog_photos.html&lt;/span&gt;&lt;/div&gt;" tooltip="main.py · catalog_photos.html" id="mcp-widget">
+          <mxCell parent="entry" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="176" width="510" x="2946" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e-sign-in-cookie" edge="1" parent="1" source="sign-in" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="cookie">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-cookie-web-register" edge="1" parent="1" source="cookie" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="web-register">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mcp-discover-mcp-token" edge="1" parent="1" source="mcp-discover" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mcp-token">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-mcp-token-mcp-widget" edge="1" parent="1" source="mcp-token" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="mcp-widget">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="assistant" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="296" width="3482" x="38" y="1050" as="geometry" />
+        </mxCell>
+        <mxCell id="assistant-rule" parent="assistant" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="assistant-heading" parent="assistant" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;Ask Lenskart  /  AI orchestration&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="assistant-sub" parent="assistant" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;Typed and spoken requests share shopping logic. Structured tool events can move the storefront, while the payment button remains in checkout.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Capture the shopper’s context&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Tab/account-scoped chat, route and pinned SKU, visible cards and numbered result sets. FastAPI adds signed-in views, purchases, live bag and review context.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;ShoppingAssistant.jsx · assistant.py&lt;/span&gt;&lt;/div&gt;" tooltip="ShoppingAssistant.jsx · assistant.py" id="chat-context">
+          <mxCell parent="assistant" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="184" width="510" x="26" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Optional speech I/O&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;MediaRecorder and voice activity detection support barge-in. OpenAI transcribes clips in memory. Realtime streams 24 kHz PCM, with browser speech fallback.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;useVoiceConversation.js&lt;/span&gt;&lt;/div&gt;" tooltip="useVoiceConversation.js" id="voice-io">
+          <mxCell parent="assistant" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="184" width="510" x="610" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Is it an eyewear request?&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Reject scope overrides, shortcut simple phrases, otherwise use a JSON-schema classifier. Block out-of-scope turns before tools and check free-form replies.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;assistant_scope.py&lt;/span&gt;&lt;/div&gt;" tooltip="assistant_scope.py" id="scope">
+          <mxCell parent="assistant" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="184" width="510" x="1194" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#FFFFFF;font-weight:bold;&quot;&gt;Can code handle it directly?&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#F4F6F5;&quot;&gt;Resolve exact cards, compare, try on, get personal picks, recover from stock/budget issues or advance checkout deterministically when intent is clear.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#D4DFD9;font-weight:bold;&quot;&gt;assistant.py · chat&lt;/span&gt;&lt;/div&gt;" tooltip="assistant.py · chat" id="intent">
+          <mxCell parent="assistant" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#171D1A;fillColor=#171D1A;shadow=0;" vertex="1">
+            <mxGeometry height="184" width="510" x="1778" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Model planner when needed&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;OpenAI Responses uses gpt-5.4-mini by default. Up to five steps, no parallel tool calls. Validate shared tool inputs, gate writes and return scoped feedback.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;assistant.py · stream_chat&lt;/span&gt;&lt;/div&gt;" tooltip="assistant.py · stream_chat" id="reason">
+          <mxCell parent="assistant" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="184" width="510" x="2362" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Apply events in the storefront&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;NDJSON progress, results, approvals, reviews and replies. Update cards, routes and bag, ignoring stale navigation. Read approved replies aloud in voice mode.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;ShoppingAssistant.jsx · main.jsx&lt;/span&gt;&lt;/div&gt;" tooltip="ShoppingAssistant.jsx · main.jsx" id="ndjson">
+          <mxCell parent="assistant" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="184" width="510" x="2946" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e-chat-context-voice-io" edge="1" parent="1" source="chat-context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 6;startArrow=block;startFill=1;" target="voice-io">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-voice-io-scope" edge="1" parent="1" source="voice-io" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 6;" target="scope">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-chat-context-scope" edge="1" parent="1" source="chat-context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.32;entryY=1;entryDx=0;entryDy=0;" target="scope">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-scope-intent" edge="1" parent="1" source="scope" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="intent">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-intent-reason" edge="1" parent="1" source="intent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;dashed=1;dashPattern=7 6;" target="reason">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-reason-ndjson" edge="1" parent="1" source="reason" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ndjson">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-intent-ndjson" edge="1" parent="1" source="intent" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="ndjson">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2071" y="1083.9" />
+              <mxPoint x="3239" y="1083.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ranking" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="502" width="3482" x="38" y="1366" as="geometry" />
+        </mxCell>
+        <mxCell id="ranking-rule" parent="ranking" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="ranking-heading" parent="ranking" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;Catalog discovery  /  three ranking paths&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="ranking-sub" parent="ranking" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;SKU is the exact purchasable variant. PKU is the product family. SQL filters enforce budget, availability and requested attributes before returning candidates.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Search  /  choose retrieval mode&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Keyword by default or exact SKU. Semantic mode requires a natural-language query and a complete index for the configured embedding model.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;catalog.py · search_products&lt;/span&gt;&lt;/div&gt;" tooltip="catalog.py · search_products" id="search-query">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="174" width="510" x="26" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Semantic relevance in SQL&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Embed normalized query with text-embedding-3-small (512 dims, LRU 128). Rank cosine plus keyword, shape, thinness, metal and color boosts.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;catalog_embeddings.py · catalog.py&lt;/span&gt;&lt;/div&gt;" tooltip="catalog_embeddings.py · catalog.py" id="search-rank">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="174" width="510" x="610" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Search result and fallback&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;If index or provider is unavailable, use keyword matching. Apply facets, category, stock, budget, sort and pagination. Return one SKU per PKU and actual mode.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;catalog.py · semantic_results&lt;/span&gt;&lt;/div&gt;" tooltip="catalog.py · semantic_results" id="search-result">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="174" width="510" x="1194" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Similar frames  /  seed by SKU&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Load the anchor and family variants. Retrieve stored direct and reverse visual neighbors. Direct anchor signals outweigh signals from variants.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;catalog.py · recommend_similar&lt;/span&gt;&lt;/div&gt;" tooltip="catalog.py · recommend_similar" id="similar-anchor">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="174" width="510" x="1778" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Blend visual and catalog signals&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Score neighbor similarity, cluster, shape, material, construction, color and stored text cosine. Optionally allow one same-family variant.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;catalog.py · recommend_similar&lt;/span&gt;&lt;/div&gt;" tooltip="catalog.py · recommend_similar" id="similar-rank">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="174" width="510" x="2362" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Rank distinct alternatives&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Filter to the same category with requested budget, stock and facets. Keep top SKU per PKU. Return match source, matched attributes and price delta.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;catalog.py · recommend_similar&lt;/span&gt;&lt;/div&gt;" tooltip="catalog.py · recommend_similar" id="similar-result">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="174" width="510" x="2946" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="for-you-caption" parent="ranking" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#214D41;font-weight:bold;&quot;&gt;FOR YOU  /  PERSONAL RECOMMENDATIONS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="29" width="1800" x="26" y="274" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Capture intent from behavior&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Track recent signed-in product views and use purchased SKUs from committed orders. Guests start with empty history.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop_profile.py · main.jsx&lt;/span&gt;&lt;/div&gt;" tooltip="shop_profile.py · main.jsx" id="history">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="175" width="510" x="26" y="309" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Weight by recency and action&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Purchases weigh 3, views weigh 1. Exponential 60-day decay. Rank the most relevant interaction per PKU and keep up to 16 families.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop.py · recommendation_history&lt;/span&gt;&lt;/div&gt;" tooltip="shop.py · recommendation_history" id="recency">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="175" width="510" x="610" y="309" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Select diverse anchor styles&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Pick up to four distinct category + shape styles from the ranked history. Fetch up to 12 similar frames per anchor.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop.py · recommend_for_you&lt;/span&gt;&lt;/div&gt;" tooltip="shop.py · recommend_for_you" id="diversity">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="175" width="510" x="1194" y="309" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Interleave and deduplicate&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Round-robin across anchors. Exclude source and already selected PKUs. Reuse the similar ranker and preserve shopper filters.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop.py · catalog.py&lt;/span&gt;&lt;/div&gt;" tooltip="shop.py · catalog.py" id="rec-merge">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="175" width="510" x="1778" y="309" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Fill gaps with catalog picks&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;If guest history is absent or there are too few matches, fill the remaining slots with filtered catalog picks. Label each result by source.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop.py · search_products&lt;/span&gt;&lt;/div&gt;" tooltip="shop.py · search_products" id="rec-fallback">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="175" width="510" x="2362" y="309" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;One result across channels&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;For you page, chat cards, WebMCP tools, and remote MCP gallery all use this ranker. Recommendation lookups use stored signals.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;recommend_for_you · /for-you&lt;/span&gt;&lt;/div&gt;" tooltip="recommend_for_you · /for-you" id="rec-presentation">
+          <mxCell parent="ranking" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="175" width="510" x="2946" y="309" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e-search-query-search-rank" edge="1" parent="1" source="search-query" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="search-rank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-search-rank-search-result" edge="1" parent="1" source="search-rank" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="search-result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-similar-anchor-similar-rank" edge="1" parent="1" source="similar-anchor" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="similar-rank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-similar-rank-similar-result" edge="1" parent="1" source="similar-rank" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="similar-result">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-history-recency" edge="1" parent="1" source="history" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="recency">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-recency-diversity" edge="1" parent="1" source="recency" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="diversity">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-diversity-rec-merge" edge="1" parent="1" source="diversity" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rec-merge">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-rec-merge-rec-fallback" edge="1" parent="1" source="rec-merge" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rec-fallback">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-rec-fallback-rec-presentation" edge="1" parent="1" source="rec-fallback" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="rec-presentation">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tryon" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="536" width="3482" x="38" y="1888" as="geometry" />
+        </mxCell>
+        <mxCell id="tryon-rule" parent="tryon" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="tryon-heading" parent="tryon" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;Virtual try-on  /  prepare once, render per frame&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="tryon-sub" parent="tryon" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;The shopper’s photo goes to the image API during portrait preparation. Frame changes are composited locally using the stored portrait and catalog photography.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Authorize and normalize upload&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Signed-in account uploads JPEG, PNG or WebP. Cap dimensions, normalize EXIF orientation and resize. A per-account lock serializes photo changes.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop_profile.py&lt;/span&gt;&lt;/div&gt;" tooltip="shop_profile.py" id="upload">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="177" width="510" x="26" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Reuse or validate a source photo&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Reuse the current portrait for an identical normalized photo. MediaPipe requires one usable face with visible eyes before calling the image API.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop_profile.py · portrait_edit.py&lt;/span&gt;&lt;/div&gt;" tooltip="shop_profile.py · portrait_edit.py" id="photo-check">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="177" width="510" x="610" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Create a reusable studio headshot&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;OpenAI image edit requests a straight-on portrait of the same person with glasses removed. Default model is gpt-image-2.6-flare. Two edit slots.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;portrait_edit.py&lt;/span&gt;&lt;/div&gt;" tooltip="portrait_edit.py" id="image-edit">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="177" width="510" x="1194" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Validate pose and standardize&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;MediaPipe checks pose and eye centers. Selfie segmentation removes the background. Affine transform levels and centers eyes on a white 768 px canvas.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon_images.py&lt;/span&gt;&lt;/div&gt;" tooltip="tryon_images.py" id="studio">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="177" width="510" x="1778" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Persist the portrait privately&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Save upload, portrait PNG, eye coordinates and face outline in PostgreSQL. Legacy layouts can be regenerated locally. Replace or delete in account.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;profile_photos · tryon.py&lt;/span&gt;&lt;/div&gt;" tooltip="profile_photos · tryon.py" id="portrait-storage">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="177" width="510" x="2362" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Expose readiness to shoppers&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Missing portrait opens account setup or preparation of a saved photo. Preview URLs reference the photo revision and require a browser session.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;TryOnPage.jsx · tryon.py&lt;/span&gt;&lt;/div&gt;" tooltip="TryOnPage.jsx · tryon.py" id="portrait-status">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="177" width="510" x="2946" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="preview-caption" parent="tryon" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#214D41;font-weight:bold;&quot;&gt;FRAME RENDERING  /  CATALOG OVERLAY + SAVED PORTRAIT&lt;/span&gt;" vertex="1">
+          <mxGeometry height="28" width="1650" x="26" y="279" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Choose one to four SKUs&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Web, chat, WebMCP or remote MCP requests exact eyeglass SKUs. Check portrait readiness and availability of a front image. Sunglasses are disabled.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;try_on_frames · /api/try-on&lt;/span&gt;&lt;/div&gt;" tooltip="try_on_frames · /api/try-on" id="try-call">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="191" width="510" x="26" y="324" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Curated overlay or front photo&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Use curated cutouts and lens anchors for SKUs 7, 9 and 26. Otherwise load the catalog front photo and extract the overlay on demand.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon_assets.py · frames.json&lt;/span&gt;&lt;/div&gt;" tooltip="tryon_assets.py · frames.json" id="try-asset">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="191" width="510" x="610" y="324" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Extract and calibrate locally&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;OpenCV estimates the backdrop, isolates rims, cuts lens openings and removes floor reflections. Use lens centers as anchors; reject poor isolation.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon_assets.py · extract_frame&lt;/span&gt;&lt;/div&gt;" tooltip="tryon_assets.py · extract_frame" id="try-extract">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="191" width="510" x="1194" y="324" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Reuse catalog cutouts&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;LRU caches up to 160 extraction outcomes keyed by image path, modification time and tint flag. On the storefront, failed overlays fall back to a product image and reason.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon_assets.py · cached_extraction&lt;/span&gt;&lt;/div&gt;" tooltip="tryon_assets.py · cached_extraction" id="try-cache">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="191" width="510" x="1778" y="324" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Align and composite in 2D&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Affine transform maps frame centers to the eye geometry. Draw short temples and soft contact shadows, blend frame light, then encode a PNG.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon_images.py · place_frame&lt;/span&gt;&lt;/div&gt;" tooltip="tryon_images.py · place_frame" id="try-composite">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="191" width="510" x="2362" y="324" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Return previews to the caller&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Storefront uses protected PNGs and a private comparison link. MCP Apps receives JPEG previews in private tool metadata for the connected account.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon.py · main.py · catalog_photos.html&lt;/span&gt;&lt;/div&gt;" tooltip="tryon.py · main.py · catalog_photos.html" id="try-render">
+          <mxCell parent="tryon" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="191" width="510" x="2946" y="324" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e-upload-photo-check" edge="1" parent="1" source="upload" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="photo-check">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-photo-check-image-edit" edge="1" parent="1" source="photo-check" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="image-edit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-image-edit-studio" edge="1" parent="1" source="image-edit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="studio">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-studio-portrait-storage" edge="1" parent="1" source="studio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="portrait-storage">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-portrait-storage-portrait-status" edge="1" parent="1" source="portrait-storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="portrait-status">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-try-call-try-asset" edge="1" parent="1" source="try-call" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="try-asset">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-try-asset-try-extract" edge="1" parent="1" source="try-asset" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="try-extract">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-try-extract-try-cache" edge="1" parent="1" source="try-extract" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="try-cache">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-try-cache-try-composite" edge="1" parent="1" source="try-cache" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="try-composite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-try-composite-try-render" edge="1" parent="1" source="try-composite" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="try-render">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-portrait-storage-try-composite" edge="1" parent="1" source="portrait-storage" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;dashed=1;dashPattern=7 6;" target="try-composite">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="commerce" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="299" width="3482" x="38" y="2444" as="geometry" />
+        </mxCell>
+        <mxCell id="commerce-rule" parent="commerce" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="commerce-heading" parent="commerce" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;Commerce  /  from agent proposal to order commit&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="commerce-sub" parent="commerce" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;Agents can propose or prepare shopping actions. The shopper places the order in the storefront, and PostgreSQL commits the order and ledgers together.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Select and validate the bag&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Set quantities by exact SKU, including a batch update. Check availability and invalidate outdated reviews. Stock is allocated at order confirmation.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;shop.py · inventory.py&lt;/span&gt;&lt;/div&gt;" tooltip="shop.py · inventory.py" id="bag">
+          <mxCell parent="commerce" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="186" width="510" x="26" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Review reusable details&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Draft or edit owner-scoped addresses and wearer prescriptions. Save through the review form or an explicit chat save. Choose lens and wearer per pair.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;agent_actions.py · shop_contacts.py&lt;/span&gt;&lt;/div&gt;" tooltip="agent_actions.py · shop_contacts.py" id="drafts">
+          <mxCell parent="commerce" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="186" width="510" x="610" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Price, estimate and issue quote&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Compute frame and lens credits plus weekday ETA from PIN prefix and lens prep. Maintain one active review per account with a 30-minute expiry.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;checkout.py · fulfillment.py&lt;/span&gt;&lt;/div&gt;" tooltip="checkout.py · fulfillment.py" id="quote">
+          <mxCell parent="commerce" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="186" width="510" x="1194" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#FFFFFF;font-weight:bold;&quot;&gt;Shopper presses Place order&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#F4F6F5;&quot;&gt;Chat and voice payment intent open checkout. Only the storefront button posts confirmation with bag revision, quote revision and request ID.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#D4DFD9;font-weight:bold;&quot;&gt;CheckoutSetup.jsx · POST /api/checkout&lt;/span&gt;&lt;/div&gt;" tooltip="CheckoutSetup.jsx · POST /api/checkout" id="pay-button">
+          <mxCell parent="commerce" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#171D1A;fillColor=#171D1A;shadow=0;" vertex="1">
+            <mxGeometry height="186" width="510" x="1778" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Lock, verify and commit&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Lock shopper bag, stock and wallet. Reject stale quote, sold-out stock or insufficient credits. Atomically write order, debit credits, decrement stock and clear bag.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;checkout.py · place_order&lt;/span&gt;&lt;/div&gt;" tooltip="checkout.py · place_order" id="commit">
+          <mxCell parent="commerce" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="186" width="510" x="2362" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Return receipt and stock state&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Same request ID and details return the existing order. Receipt has delivery, lens and wearer snapshots. Owner stock edits create adjustment ledger entries.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;checkout.py · inventory.py · shop.sql&lt;/span&gt;&lt;/div&gt;" tooltip="checkout.py · inventory.py · shop.sql" id="receipt">
+          <mxCell parent="commerce" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="186" width="510" x="2946" y="93" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e-bag-drafts" edge="1" parent="1" source="bag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="drafts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-drafts-quote" edge="1" parent="1" source="drafts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="quote">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-quote-pay-button" edge="1" parent="1" source="quote" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="pay-button">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-pay-button-commit" edge="1" parent="1" source="pay-button" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="commit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-commit-receipt" edge="1" parent="1" source="commit" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="receipt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="data" parent="1" style="rounded=0;html=1;fillColor=none;strokeColor=none;container=1;dropTarget=1;collapsible=0;" value="" vertex="1">
+          <mxGeometry height="648" width="3482" x="38" y="2763" as="geometry" />
+        </mxCell>
+        <mxCell id="data-rule" parent="data" style="rounded=0;html=1;fillColor=#214D41;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="2" width="3430" x="26" as="geometry" />
+        </mxCell>
+        <mxCell id="data-heading" parent="data" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:35px;color:#171D1A;font-weight:bold;&quot;&gt;Data preparation, deployment and performance&lt;/span&gt;" vertex="1">
+          <mxGeometry height="49" width="1770" x="26" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="data-sub" parent="data" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#505E57;&quot;&gt;The image pipeline publishes reusable catalog signals before storefront requests. The Docker Compose stack seeds PostgreSQL and serves the compiled browser app from FastAPI.&lt;/span&gt;" vertex="1">
+          <mxGeometry height="26" width="3428" x="26" y="57" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Prepare catalog photography&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Audit source images and keep known product views, including model photos. Exclude review uploads and unreadable files. Assign families and variants.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;prepare_catalog.py&lt;/span&gt;&lt;/div&gt;" tooltip="prepare_catalog.py" id="clean">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="26" y="96" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Generate visual frame tags&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;SigLIP 2 on front-image crops, curated reference votes and rim measurements. Confidence rules preserve unknowns where signals are weak.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tag_catalog.py&lt;/span&gt;&lt;/div&gt;" tooltip="tag_catalog.py" id="tag">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="610" y="96" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Publish visual neighbors&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Blend grayscale SigLIP features and edge descriptors. K-means by category and eight neighbors per SKU. Keep the cluster and neighbor relationships.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;cluster_catalog.py&lt;/span&gt;&lt;/div&gt;" tooltip="cluster_catalog.py" id="cluster">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="1194" y="96" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Enrich and assemble snapshot&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Infer missing shape or thickness from neighbor and cluster agreement. Publish searchable text and cluster profiles. Seed snapshot has 2,871 SKUs / 1,843 PKUs.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;enrich_catalog.py · SQLite snapshot&lt;/span&gt;&lt;/div&gt;" tooltip="enrich_catalog.py · SQLite snapshot" id="enrich">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="1778" y="96" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Seed PostgreSQL once&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Compose waits for DB health and completed seed. COPY catalog into PostgreSQL 17, create demo users, wallet credits and family-based prices. Mount images read-only.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;compose.yaml · seed.py · schema.sql&lt;/span&gt;&lt;/div&gt;" tooltip="compose.yaml · seed.py · schema.sql" id="seed">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="2362" y="96" as="geometry" />
+          </mxCell>
+        </object>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Refresh semantic vectors&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Optional CLI hashes public description text, embeds only changes in batches of 96, and upserts vectors resumably in pgvector. Payload is limited to public frame descriptions.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;python -m catalog_embeddings&lt;/span&gt;&lt;/div&gt;" tooltip="python -m catalog_embeddings" id="embed">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=17;spacingRight=17;strokeWidth=1.4;strokeColor=#A9B2AD;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="2946" y="96" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="runtime-caption" parent="data" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:19px;color:#214D41;font-weight:bold;&quot;&gt;RUNTIME BOUNDARIES AND PERFORMANCE CHARACTERISTICS&lt;/span&gt;" vertex="1">
+          <mxGeometry height="30" width="2200" x="26" y="322" as="geometry" />
+        </mxCell>
+        <mxCell id="runtime-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="26" y="363" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Build and serve one storefront&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Node builds React/Vite assets. Python/Uvicorn serves the SPA, REST and MCP. Build fetches pinned MediaPipe models. Vite dev proxies to FastAPI.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;Dockerfile.storefront · vite.config.js&lt;/span&gt;&lt;/div&gt;" tooltip="Dockerfile.storefront · vite.config.js" id="runtime">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="26" y="363" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="sql-perf-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="610" y="363" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Bounded access to PostgreSQL&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Pool 1–8 connections. SQL filters, PKU dedup and limit/offset bound result payloads. Reverse-neighbor and recent-view indexes support recurring reads.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;db.py · catalog.py · shop.sql&lt;/span&gt;&lt;/div&gt;" tooltip="db.py · catalog.py · shop.sql" id="sql-perf">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="610" y="363" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="model-perf-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="1194" y="363" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Spend model calls selectively&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Direct shopping shortcuts and stored recommendation signals. Shared four-slot AI request semaphore, per-IP/operation rate limit and five-step model tool loop.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;assistant.py · assistant_scope.py&lt;/span&gt;&lt;/div&gt;" tooltip="assistant.py · assistant_scope.py" id="model-perf">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="1194" y="363" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="image-perf-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="1778" y="363" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Cache reusable image work&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Per-user portrait reuse, process-local catalog overlay cache and on-demand previews. MCP gallery JPEGs are bounded to 768 px. Catalog assets remain read-only.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;tryon_assets.py · main.py&lt;/span&gt;&lt;/div&gt;" tooltip="tryon_assets.py · main.py" id="image-perf">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="1778" y="363" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="integrity-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="2362" y="363" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Preserve user and stock state&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Transactions and trigger-backed ledgers preserve wallet and inventory totals. Same-origin browser writes, scoped tokens and account ownership protect private rows.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;auth.py · shop.sql · checkout.py&lt;/span&gt;&lt;/div&gt;" tooltip="auth.py · shop.sql · checkout.py" id="integrity">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="2362" y="363" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="boundaries-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="510" x="2946" y="363" as="geometry" />
+        </mxCell>
+        <object label="&lt;div&gt;&lt;span style=&quot;font-family:Helvetica;font-size:25px;color:#171D1A;font-weight:bold;&quot;&gt;Local deployment and demo scope&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:8px;line-height:1.25;&quot;&gt;&lt;span style=&quot;font-family:Helvetica;font-size:20px;color:#2C3430;&quot;&gt;Persistent DB volume, mounted catalog and Google secret. App credits, PIN-based ETA and 2D photo try-on. Remote hosts need a reachable HTTPS storefront origin.&lt;/span&gt;&lt;/div&gt;&lt;div style=&quot;margin-top:9px;&quot;&gt;&lt;span style=&quot;font-family:monospace;font-size:15px;color:#214D41;font-weight:bold;&quot;&gt;compose.yaml · README.md&lt;/span&gt;&lt;/div&gt;" tooltip="compose.yaml · README.md" id="boundaries">
+          <mxCell parent="data" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;overflow=hidden;spacing=0;spacingLeft=0;spacingRight=17;strokeWidth=1.4;strokeColor=none;fillColor=none;shadow=0;" vertex="1">
+            <mxGeometry height="179" width="510" x="2946" y="363" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="key-rule" parent="data" style="rounded=0;html=1;fillColor=#A9B2AD;strokeColor=none;locked=1;pointerEvents=0;" value="" vertex="1">
+          <mxGeometry height="1" width="3430" x="26" y="565" as="geometry" />
+        </mxCell>
+        <mxCell id="key" parent="data" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;spacing=0;strokeColor=none;fillColor=none;" value="&lt;span style=&quot;font-family:Helvetica;font-size:18px;color:#214D41;font-weight:bold;&quot;&gt;SOLID  •  request or data flow     /     DASHED  •  optional call or reusable input     /     FILLED CARD  •  shared boundary or decision&lt;/span&gt;" vertex="1">
+          <mxGeometry height="37" width="3378" x="26" y="573" as="geometry" />
+        </mxCell>
+        <mxCell id="e-clean-tag" edge="1" parent="1" source="clean" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="tag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-clean-cluster" edge="1" parent="1" source="clean" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=0.8;exitY=1;exitDx=0;exitDy=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;" target="cluster">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="472" y="3066.4" />
+              <mxPoint x="1359.5" y="3066.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-tag-enrich" edge="1" parent="1" source="tag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="enrich">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="903" y="2853" />
+              <mxPoint x="2071" y="2853" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-cluster-enrich" edge="1" parent="1" source="cluster" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="enrich">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-enrich-seed" edge="1" parent="1" source="enrich" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="seed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-seed-embed" edge="1" parent="1" source="seed" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;orthogonalLoop=1;jettySize=auto;strokeColor=#48564F;strokeWidth=2.1;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="embed">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
